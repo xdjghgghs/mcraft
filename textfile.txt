@@ -1,0 +1,30 @@
+<button onclick="launchGame()">Launch Game Fullscreen</button>
+
+<script>
+  function launchGame() {
+    // The URL of your game's raw HTML file on GitHub Pages (replace with your actual link)
+    const gameUrl = 'https://studyyyyyyyyyyyyy.weebly.com/';
+
+    // Open a new, blank window
+    const gameWindow = window.open('', '_blank');
+
+    // Fetch the game's HTML content
+    fetch(gameUrl)
+      .then(response => response.text())
+      .then(htmlContent => {
+        // Write the fetched HTML into the new window's document
+        gameWindow.document.write(htmlContent);
+        gameWindow.document.close(); // Close the document stream
+
+        // Optional: Request fullscreen for the new window immediately if possible
+        // Note: Fullscreen requests generally require a user gesture within the new window itself for security reasons.
+        // This might not work automatically across windows.
+      })
+      .catch(error => {
+        console.error('Error fetching game content:', error);
+        gameWindow.close(); // Close the window if an error occurs
+        alert('Could not load the game. Check the console for details.');
+      });
+  }
+</script>
+
